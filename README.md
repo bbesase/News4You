@@ -64,26 +64,6 @@ The application will automatically open in your browser at `http://localhost:300
 - `npm run format` - Format code with Prettier
 - `npm run prepare` - Install Husky hooks
 
-## Project Structure
-
-```
-News4You/
-├── src/
-│   ├── App.jsx              # Main App component
-│   ├── main.jsx             # React entry point
-│   ├── index.css            # Global styles with Tailwind
-│   └── services/
-│       └── newsApi.js       # News API service
-├── index.html               # HTML entry point
-├── vite.config.js           # Vite configuration
-├── tailwind.config.js       # Tailwind CSS config
-├── .eslintrc.json           # ESLint rules
-├── .prettierrc.json         # Prettier rules
-├── .husky/                  # Git hooks
-├── .github/workflows/       # GitHub Actions
-└── package.json             # Dependencies & scripts
-```
-
 ## Configuration Files
 
 - **vite.config.js** - Vite bundler configuration
