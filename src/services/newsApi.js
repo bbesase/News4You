@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const API_KEY = "08287b17bb20465fbe98b1657e0577d7"; // Replace with your actual NewsAPI key through ci/cd workflow
+const API_KEY = import.meta.env.VITE_NEWS_API_KEY;
 const BASE_URL = 'https://newsapi.org/v2';
 
 export const getTopHeadlines = (options = {}) => {
