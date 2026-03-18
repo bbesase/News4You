@@ -2,11 +2,13 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getTopHeadlines } from '../services/newsApi';
 import { useAuth } from '../context/AuthContext';
+import ChangePassword from '../components/ChangePassword';
 
 function Home() {
   const [articles, setArticles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showChangePassword, setShowChangePassword] = useState(false);
   const navigate = useNavigate();
   const { user, logout } = useAuth();
 
@@ -48,6 +50,12 @@ function Home() {
                   <p className="text-sm text-gray-600">Signed in as</p>
                   <p className="font-medium text-gray-900">{user.username}</p>
                 </div>
+                <button
+                  onClick={() => setShowChangePassword(true)}
+                  className="px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition-colors"
+                >
+                  Change Password
+                </button>
                 <button
                   onClick={handleLogout}
                   className="px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
@@ -117,6 +125,10 @@ function Home() {
           </div>
         )}
       </main>
+
+      {showChangePassword && (
+        <ChangePassword onClose={() => setShowChangePassword(false)} />
+      )}
     </div>
   );
 }

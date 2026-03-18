@@ -80,6 +80,20 @@ export const AuthProvider = ({ children }) => {
     delete axios.defaults.headers.common['Authorization'];
   };
 
+  const changePassword = async (currentPassword, newPassword, confirmPassword) => {
+    try {
+      const res = await axios.post(`${API_URL}/auth/change-password`, {
+        currentPassword,
+        newPassword,
+        confirmPassword
+      });
+
+      return { success: true, message: res.data.message };
+    } catch (error) {
+      return { success: false, message: error.response?.data?.message || 'Password change failed' };
+    }
+  };
+
   const value = {
     user,
     token,
@@ -87,6 +101,7 @@ export const AuthProvider = ({ children }) => {
     register,
     login,
     logout,
+    changePassword,
     isAuthenticated: !!user
   };
 
