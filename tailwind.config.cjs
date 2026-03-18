@@ -1,7 +1,11 @@
 module.exports = {
   content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        'bg-purple': '#e2d8ed',
+      },
+    },
   },
   plugins: [],
 }
