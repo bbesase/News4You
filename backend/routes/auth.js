@@ -5,6 +5,12 @@ import { protect } from '../middleware/auth.js';
 
 const router = express.Router();
 
+// Password validation helper
+const validatePassword = (password) => {
+  const passwordRegex = /^(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
+  return passwordRegex.test(password);
+};
+
 // Register
 router.post('/register', async (req, res) => {
   try {
@@ -17,6 +23,14 @@ router.post('/register', async (req, res) => {
 
     if (password !== passwordConfirm) {
       return res.status(400).json({ success: false, message: 'Passwords do not match' });
+    }
+
+    // Validate password: 8+ chars and special character
+    if (!validatePassword(password)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Password must be at least 8 characters and contain at least one special character (!@#$%^&*)'
+      });
     }
 
     const userExists = await User.findOne({ $or: [{ email }, { username }] });
